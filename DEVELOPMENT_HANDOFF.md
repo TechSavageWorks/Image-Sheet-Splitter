@@ -90,6 +90,10 @@ The v1.7.1 PR candidate passed all four hosted CI jobs (run 41118493540, head 63
 
 The v1.7.1 release has not been published. Verify CI on the latest main commit before publishing. The already-authorized release workflow must be dispatched in GitHub Actions with tag v1.7.1, ref main, and confirm publish; the connected GitHub tool cannot dispatch it. After publication, verify the tag, three assets and hashes, and the stable latest-manifest feed. Never overwrite v1.7.0.
 
+## Documentation
+
+- Dec 6 2026: README moved to the shared showcase layout (docs/REPOSITORY_STANDARDS.md section 1); the README logo is docs/images/logo.png, a copy of assets/icons/Image_Sheet_Splitter.png. Docs-only, no version bump.
+
 ## Self-hosted Windows CI (2026-12-06)
 
 `actions/setup-python` failed on the self-hosted runners (BUILDVM01: installer refused for a non-admin account; SERVER2025-3: installer left no python.exe). Windows `source-tests` now uses `scripts/ci/setup-python.ps1` on self-hosted runners (verified on BUILDVM01-3, PR #7) and keeps `actions/setup-python` on GitHub-hosted ones. `windows-build` and the release `publish` job run on `windows-latest` again, because the compiled-app test needs a visible window (it failed on BUILDVM01-3 with "did not report a healthy visible window"). No app code or version changed.
