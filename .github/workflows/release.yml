@@ -18,32 +18,19 @@ permissions:
   contents: write
 
 jobs:
-  route:
-    # Shared routing: idle SERVER2025 runners first, GitHub-hosted otherwise.
-    uses: TechSavageWorks/.github/.github/workflows/pick-runners.yml@main
-    with:
-      jobs: publish
-      use-server: ${{ vars.USE_SERVER2025 }}
-    secrets: inherit
   publish:
-    needs: route
     if: ${{ inputs.confirm == 'publish' }}
-    runs-on: ${{ fromJSON(needs.route.outputs.runners).publish }}
+    # GitHub-hosted on purpose: the compiled-app replacement test needs the
+    # app to open a visible window, and the self-hosted runners have no desktop.
+    runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ inputs.ref }}
           fetch-depth: 0
       - uses: actions/setup-python@v5
-        if: runner.environment != 'self-hosted'
         with:
           python-version: "3.12"
-      # The self-hosted runners are non-admin service accounts, where
-      # setup-python's installer fails; see scripts/ci/setup-python.ps1.
-      - name: Set up Python 3.12 (self-hosted runner)
-        if: runner.environment == 'self-hosted'
-        shell: powershell
-        run: ./scripts/ci/setup-python.ps1 -Version 3.12.10
       - run: python -m pip install --upgrade pip
       - run: python -m pip install -r requirements-build.txt
       - name: Verify requested tag matches source version

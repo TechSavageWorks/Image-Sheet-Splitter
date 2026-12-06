@@ -65,7 +65,8 @@ The manifest version and release tag must match vMAJOR.MINOR.PATCH. The first st
 
 ## CI runners
 
-- Windows jobs may run on the owner's self-hosted runners (SERVER2025, BUILDVM01), which are non-admin service accounts. `actions/setup-python` cannot install Python there, so on `runner.environment == 'self-hosted'` the workflows run `scripts/ci/setup-python.ps1` instead (python.org's signed per-component MSIs, unpacked in-process without msiexec or the Windows Installer service, into the job's temp folder, tkinter included). Keep both steps when adding a Windows job that needs Python, and keep the fork-PR guard that keeps forks off those runners.
+- `source-tests` on Windows may run on the owner's self-hosted runners (SERVER2025, BUILDVM01; non-admin service accounts, no desktop). `actions/setup-python` cannot install Python there, so on `runner.environment == 'self-hosted'` it runs `scripts/ci/setup-python.ps1` instead (python.org's signed per-component MSIs, unpacked in-process without msiexec or the Windows Installer service, into the job's temp folder, tkinter included). Keep the fork-PR guard that keeps forks off those runners.
+- `windows-build` (ci.yml) and `publish` (release.yml) stay on GitHub-hosted `windows-latest`: the compiled-app replacement test waits for the app's visible window, which needs a desktop.
 
 ## Repository standards (all contributors and AI tools)
 
