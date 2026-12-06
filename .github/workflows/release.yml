@@ -18,17 +18,11 @@ permissions:
   contents: write
 
 jobs:
-  route:
-    # Shared routing: idle SERVER2025 runners first, GitHub-hosted otherwise.
-    uses: TechSavageWorks/.github/.github/workflows/pick-runners.yml@main
-    with:
-      jobs: publish
-      use-server: ${{ vars.USE_SERVER2025 }}
-    secrets: inherit
   publish:
-    needs: route
     if: ${{ inputs.confirm == 'publish' }}
-    runs-on: ${{ fromJSON(needs.route.outputs.runners).publish }}
+    # GitHub-hosted on purpose: the compiled-app replacement test needs the
+    # app to open a visible window, and the self-hosted runners have no desktop.
+    runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
         with:
