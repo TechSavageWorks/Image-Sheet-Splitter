@@ -89,3 +89,7 @@ Native Windows CI run 41115966710 failed in the compiled updater tests. A diagno
 The v1.7.1 PR candidate passed all four hosted CI jobs (run 41118493540, head 6388a8658887bcd7f8d19b2dd30ce3c9dd267f4b), including the native compiled updater and rollback tests. PR #1 was squash merged into main as commit 376423c19aba6d6c5d5925f62540161165606225. An additional CI run is required on the exact final main commit before publication. The initial published v1.7.0 updater predates improvements to quoted paths, process/health validation, and rollback. The real v1.7.0-to-v1.7.1 update must be tested on Windows and may require a manual portable replacement if the older helper fails, especially when account paths contain spaces. Do not claim that end-to-end upgrade is verified until the actual test succeeds.
 
 The v1.7.1 release has not been published. Verify CI on the latest main commit before publishing. The already-authorized release workflow must be dispatched in GitHub Actions with tag v1.7.1, ref main, and confirm publish; the connected GitHub tool cannot dispatch it. After publication, verify the tag, three assets and hashes, and the stable latest-manifest feed. Never overwrite v1.7.0.
+
+## Self-hosted Windows CI (2026-12-06)
+
+`actions/setup-python` failed on the self-hosted runners (BUILDVM01: installer refused for a non-admin account; SERVER2025-3: installer left no python.exe). CI and the release workflow now use `scripts/ci/setup-python.ps1` on self-hosted runners and keep `actions/setup-python` on GitHub-hosted runners. No app code or version changed.

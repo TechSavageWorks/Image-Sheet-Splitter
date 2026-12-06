@@ -63,6 +63,10 @@ Release packaging must upload these assets together for a stable release:
 
 The manifest version and release tag must match vMAJOR.MINOR.PATCH. The first stable v1.7.0 release is published. Do not overwrite it. Later releases require their own explicit publication approval, version increment, exact-commit CI validation, and GitHub Actions dispatch. The publishing workflow should tolerate checksum files with CRLF line endings and generate LF checksum files for new releases.
 
+## CI runners
+
+- Windows jobs may run on the owner's self-hosted runners (SERVER2025, BUILDVM01), which are non-admin service accounts. `actions/setup-python` cannot install Python there, so on `runner.environment == 'self-hosted'` the workflows run `scripts/ci/setup-python.ps1` instead (python.org's signed per-component MSIs unpacked with `msiexec /a` into the job's temp folder, tkinter included). Keep both steps when adding a Windows job that needs Python, and keep the fork-PR guard that keeps forks off those runners.
+
 ## Repository standards (all contributors and AI tools)
 
 This repository follows the shared TechSavage1989 standard in [`docs/REPOSITORY_STANDARDS.md`](docs/REPOSITORY_STANDARDS.md), the same file in every app repository. Read it before changing anything. In short:

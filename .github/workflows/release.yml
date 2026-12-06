@@ -35,8 +35,15 @@ jobs:
           ref: ${{ inputs.ref }}
           fetch-depth: 0
       - uses: actions/setup-python@v5
+        if: runner.environment != 'self-hosted'
         with:
           python-version: "3.12"
+      # The self-hosted runners are non-admin service accounts, where
+      # setup-python's installer fails; see scripts/ci/setup-python.ps1.
+      - name: Set up Python 3.12 (self-hosted runner)
+        if: runner.environment == 'self-hosted'
+        shell: powershell
+        run: ./scripts/ci/setup-python.ps1 -Version 3.12.10
       - run: python -m pip install --upgrade pip
       - run: python -m pip install -r requirements-build.txt
       - name: Verify requested tag matches source version
