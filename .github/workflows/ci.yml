@@ -14,11 +14,20 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  choose-windows:
+    uses: TechSavageWorks/.github/.github/workflows/pick-runners.yml@886135a2b386c087954fd8f63f83dac6180107a9
+    with:
+      jobs: source-tests
+      use-server: ${{ vars.USE_SERVER2025 }}
+      buildvm02-jobs: source-tests
+    secrets: inherit
+
   source-tests:
+    needs: choose-windows
     strategy:
       matrix:
         os: [ubuntu-latest, windows-latest]
-    runs-on: ${{ startsWith(matrix.os, 'windows') && vars.USE_SERVER2025 == 'true' && (!github.event.pull_request || github.event.pull_request.head.repo.full_name == github.repository) && fromJSON('["self-hosted","Windows","server2025"]') || matrix.os }}
+    runs-on: ${{ startsWith(matrix.os, 'windows') && fromJSON(needs.choose-windows.outputs.runners)['source-tests'] || matrix.os }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
