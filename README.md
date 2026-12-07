@@ -52,38 +52,85 @@ Image Sheet Splitter is a Windows-first portable utility for sprite sheets, artw
 
 ## Screenshots
 
-<table>
-  <tr>
-    <td width="50%" align="center"><b>Sprite sheet on a magenta background split into 8 PNG files</b><br><img src="docs/images/sprite-sheet-output.png" alt="Sprite sheet on a magenta background split into 8 PNG files"></td>
-    <td width="50%" align="center"><b>Wii U Virtual Console sizes get descriptive names; other sizes stay generic</b><br><img src="docs/images/vc-artwork-naming.png" alt="Wii U Virtual Console dimensions get descriptive names; other sizes stay generic"></td>
-  </tr>
-  <tr>
-    <td align="center"><b>A folder of JPEG, WebP and BMP sheets dropped onto the window and split</b><br><img src="docs/images/drag-drop-formats.png" alt="A folder of JPEG, WebP and BMP sheets dropped onto the window and split"></td>
-    <td align="center"><b>Background tolerance and minimum crop sizes in Settings</b><br><img src="docs/images/settings-detection.png" alt="Background tolerance and minimum crop sizes in Settings"></td>
-  </tr>
-</table>
+<details>
+<summary>Sprite sheet on a magenta background split into 8 PNG files</summary>
+
+<img src="docs/images/sprite-sheet-output.png" alt="Sprite sheet on a magenta background split into 8 PNG files">
+
+</details>
+
+<details>
+<summary>Wii U Virtual Console sizes get descriptive names; other sizes stay generic</summary>
+
+<img src="docs/images/vc-artwork-naming.png" alt="Wii U Virtual Console dimensions get descriptive names; other sizes stay generic">
+
+</details>
+
+<details>
+<summary>A folder of JPEG, WebP and BMP sheets dropped onto the window and split</summary>
+
+<img src="docs/images/drag-drop-formats.png" alt="A folder of JPEG, WebP and BMP sheets dropped onto the window and split">
+
+</details>
+
+<details>
+<summary>Background tolerance and minimum crop sizes in Settings</summary>
+
+<img src="docs/images/settings-detection.png" alt="Background tolerance and minimum crop sizes in Settings">
+
+</details>
 
 <details>
 <summary><b>More screenshots</b></summary>
 
-<table>
-  <tr>
-    <td width="50%" align="center"><b>JPEG sheet on white, split with a higher background tolerance</b><br><img src="docs/images/jpeg-sheet-output.png" alt="JPEG sheet on white, split with a higher background tolerance"></td>
-    <td width="50%" align="center"><b>WebP UI atlas on a green background</b><br><img src="docs/images/webp-atlas-output.png" alt="WebP UI atlas on a green background"></td>
-  </tr>
-  <tr>
-    <td align="center"><b>Results panel detached into its own window</b><br><img src="docs/images/detached-results.png" alt="Results panel detached into its own window"></td>
-    <td align="center"><b>Hover help on the Split Images button</b><br><img src="docs/images/hover-help.png" alt="Hover help on the Split Images button"></td>
-  </tr>
-  <tr>
-    <td align="center"><b>File logging settings</b><br><img src="docs/images/settings-logging.png" alt="File logging settings"></td>
-    <td align="center"><b>Built-in Documentation Center</b><br><img src="docs/images/documentation-center.png" alt="Built-in Documentation Center"></td>
-  </tr>
-  <tr>
-    <td align="center"><b>Manual update check against the stable release feed</b><br><img src="docs/images/update-check.png" alt="Manual update check against the stable release feed"></td>
-    <td></td>
-  </tr>
-</table>
+<details>
+<summary>JPEG sheet on white, split with a higher background tolerance</summary>
+
+<img src="docs/images/jpeg-sheet-output.png" alt="JPEG sheet on white, split with a higher background tolerance">
+
+</details>
+
+<details>
+<summary>WebP UI atlas on a green background</summary>
+
+<img src="docs/images/webp-atlas-output.png" alt="WebP UI atlas on a green background">
+
+</details>
+
+<details>
+<summary>Results panel detached into its own window</summary>
+
+<img src="docs/images/detached-results.png" alt="Results panel detached into its own window">
+
+</details>
+
+<details>
+<summary>Hover help on the Split Images button</summary>
+
+<img src="docs/images/hover-help.png" alt="Hover help on the Split Images button">
+
+</details>
+
+<details>
+<summary>File logging settings</summary>
+
+<img src="docs/images/settings-logging.png" alt="File logging settings">
+
+</details>
+
+<details>
+<summary>Built-in Documentation Center</summary>
+
+<img src="docs/images/documentation-center.png" alt="Built-in Documentation Center">
+
+</details>
+
+<details>
+<summary>Manual update check against the stable release feed</summary>
+
+<img src="docs/images/update-check.png" alt="Manual update check against the stable release feed">
+
+</details>
 </details>
 
 ## Download
